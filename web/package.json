@@ -1,0 +1,30 @@
+{
+  "name": "roomly",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "rooms": "node tools/roomThumbs.mjs",
+    "thumbs": "node tools/thumbs.mjs",
+    "verify": "tsc --noEmit && vite build verify --base=./ --outDir ../dist-check --emptyOutDir && node tools/verify.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build:poc": "tsc --noEmit && vite build poc --base=./ --outDir ../dist-poc --emptyOutDir",
+    "start:poc": "node tools/serve.mjs --poc",
+    "build": "tsc --noEmit && vite build --base=./",
+    "start": "node tools/serve.mjs",
+    "phone": "node tools/phone.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "0.187.0",
+    "typescript": "^6.0.0",
+    "vite": "^8.0.0"
+  }
+}

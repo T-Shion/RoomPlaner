@@ -1,0 +1,50 @@
+.measureTools,.tape {position:absolute;z-index:2;pointer-events:none}
+.measureTools {top:6px;left:50%;transform:translateX(-50%);width:max-content;text-align:center}
+.measureTools>div {display:flex;justify-content:center;gap:3px;background:white;padding:4px;border-radius:13px;pointer-events:auto;box-shadow:0 2px 10px #20332820}
+.measureTools button {padding:7px 10px;font-size:13px}
+.measureTools span {display:inline-block;background:#ffffffef;padding:2px 7px;border-radius:8px;font-size:12px;margin-top:3px}
+.tape {inset:0;z-index:1}
+.tape>* {position:absolute;color:white;background:#164c3c;box-shadow:0 1px 5px #16261835}
+.tape b,.tape output {transform:translate(-50%,-50%);white-space:nowrap;font-size:14px}
+.tape b {border-radius:50%;width:24px;height:24px;line-height:20px;border:2px solid white;text-align:center;font-size:11px}
+.tape output {border-radius:7px;font-weight:600;padding:4px 10px}
+.tape i {height:3px;transform-origin:0 50%;margin-top:-1.5px;outline:1px solid white}
+.projectActions,.bookTabs,.roomCards article>div {display:flex;gap:6px}
+.projectActions {margin-left:auto}
+.projectActions+.export {margin-left:0}
+.projectActions button {padding:7px 12px}
+.bookTabs {margin:12px 0}
+.bookTabs button {flex:1;padding:10px 1px}
+.resume {width:100%;padding:8px;overflow-wrap:anywhere;background:#faf7ed}
+.roomBook {margin:auto;border:0;border-radius:20px;padding:22px;width:min(660px,96vw);max-height:92dvh;overscroll-behavior:contain;color:inherit}
+.roomBook::backdrop {background:#18332673}
+.roomBook p {font-size:13px;color:var(--muted);margin:10px 0}
+.roomBook [role=alert],.projectActions .saveError {color:#9d3c23;background:#fff2e8}
+.roomCards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:14px;margin-top:16px}
+.roomCards article {border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.roomOpen {width:100%;display:grid;gap:4px;text-align:left;justify-content:stretch;border:0;padding:12px;overflow-wrap:anywhere}
+.roomOpen svg {width:100%;height:124px;background:#f4f5ef;border-radius:9px;margin-bottom:4px}
+.roomBook[data-gallery=true] {width:min(930px,96vw)}
+.roomBook[data-gallery=true] .roomCards {grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.roomBook[data-gallery=true] .roomOpen {padding:0 0 11px;height:100%;grid-template-rows:auto 1fr auto;align-items:start}
+.roomBook[data-gallery=true] strong,.roomStyle {margin:0 13px}
+.roomPhoto {display:block;aspect-ratio:24/17;width:100%;background:linear-gradient(155deg,#fbfaf6,#edece5);margin-bottom:6px;object-fit:contain}
+.roomStyle {display:flex;align-items:center;justify-content:space-between}
+.roomStyle em {font-style:normal;background:#eff4ed;color:var(--ink);border-radius:12px;padding:1px 10px}
+.roomBook[data-gallery=true] .row {position:sticky;top:-22px;background:white;padding:8px 0;z-index:1}
+@media(max-width:600px){
+  .roomBook[data-gallery=true] .row {top:-14px}
+  .roomPhoto {height:180px}
+}
+.roomOpen span,.roomOpen time {font-size:12px;color:var(--muted);font-weight:400}
+.roomCards article>div {padding:0 9px 9px}
+.roomCards article>div button {padding:7px 2px;font-size:13px;flex:1}
+.lockItem {margin-top:10px}
+@media(max-width:600px){
+  .editing .top:has(.export) {padding:0 7px;gap:4px}
+  .projectActions {gap:3px}
+  .projectActions button,.editing .top .export {font-size:12px;padding:8px 6px}
+  .editing .top .export svg {display:none}
+  .editing .top:has(.export) .brand {font-size:23px}
+  .roomBook {padding:14px}
+}

@@ -1,0 +1,130 @@
+.top .tipsLink {gap:0;color:var(--ink)}
+@media(max-width:580px){
+  .top nav {gap:10px;white-space:nowrap}
+  .tipsLink span {display:none}
+}
+@media(max-width:360px){
+  .top nav {gap:7px}
+  .top nav a {font-size:11px}
+}
+.mobileTools,.mobileDock,.touchHint,.touchLook,.dimensionToggle {display:none}
+@media (max-width:840px), (max-height:540px) and (max-width:1000px), (pointer:coarse) and (hover:none) {
+  .top,.top:has(.export) {height:52px;padding:0 14px;gap:8px;flex-wrap:nowrap}
+  .top .brand,.top:has(.export) .brand {font-size:27px}
+  .identity>span+span {display:none}
+  .top .export {font-size:13px;padding:7px 11px}
+  .intro {display:flex;flex-direction:column;gap:8px;padding:6px 12px 24px}
+  .intro .viewer {height:26svh;min-height:146px;max-height:260px;width:100%}
+  .intro canvas {touch-action:pan-y}
+  .intro .caption {top:4px}
+  .setup {padding:18px 16px;border-radius:18px}
+  .setup h1 {font-size:22px}
+  .setup p {margin-top:4px;font-size:13px}
+  .setup h3 {margin:16px 0 7px}
+  .shapes button {min-height:78px;padding:9px 1px 7px}
+  .setupAreas {gap:7px}
+  .area {padding:2px;height:46px}
+  .area button {width:29px}
+  .area input {font-size:16px}
+  .start {margin-top:12px}
+  .editing .guide,.editor:not(.walking) .hint {display:none}
+  .editing {height:100dvh;overflow:hidden;overscroll-behavior:none}
+  .editing .editor,.editing .editor:not(.walking) {
+    height:calc(100dvh - 53px);min-height:0;max-height:none;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;
+  }
+  .editing .editor .viewer {grid-row:1;grid-column:1;min-height:0}
+  .editor aside {display:none;grid-row:2;grid-column:1;height:min(43dvh,420px);
+    min-height:0;overscroll-behavior:contain;border:0;border-top:1px solid var(--line);padding:12px 14px 22px}
+  .editor[data-panel=catalog] .left,.editor[data-panel=settings] .right {display:block}
+  .mobileDock {grid-row:3;display:flex;gap:6px;border-top:1px solid var(--line);background:white;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:3}
+  .mobileDock button {flex:1;min-height:44px;gap:5px;padding:6px 2px;font-size:13px;white-space:nowrap}
+  .mobileDock button:first-child {background:var(--green);color:white;border-color:var(--green)}
+  .mobileDock button[aria-expanded=true] {background:#e7efe7;color:var(--ink);border-color:#b4cbb9}
+  .mobileDock svg {width:17px}
+  .left .roomLink {padding:8px 11px}
+  .left .categories {margin:8px 0;top:-12px;z-index:3;box-shadow:0 -8px white,0 5px white}
+  .categories button {min-height:36px}
+  .groupBack {top:32px}
+  .stylePicker {margin:8px 0;padding-bottom:9px}
+  .library {grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:6px}
+  .library button {padding:5px 2px}
+  .library img {height:58px}
+  .right input,.right select,.left select,.draft input,.eyePanel input,.edgeLength:focus-within input {font-size:16px}
+  .right .numeric button,.right .designs button {min-height:38px}
+  .draft {padding:16px;max-height:94dvh;overscroll-behavior:contain}
+  .dimensionToggle {display:flex;width:100%;margin:8px 0;padding:8px;color:var(--green)}
+  .draftDrawing[data-dimensions=false] .edgeLengths,.draftDrawing[data-dimensions=true] svg [role=button] {display:none}
+  .draftDrawing svg circle {r:18px}
+  .draftDrawing svg g path {transform:scale(2)}
+  .draftDrawing {width:min(100%,480px)}
+  .draft p {line-height:1.45;font-size:13px}
+  .draftTools {margin-top:9px}
+  .draft .buttons button {padding:10px 6px;font-size:13px}
+  .editor .viewTools,.walking .viewer .viewTools {position:relative;top:auto;align-self:stretch;
+    padding:4px;gap:4px;margin:5px 6px;border-radius:13px;flex-wrap:wrap}
+  .viewTools .lights {gap:4px;padding-left:4px}
+  .viewTools .tabs button,.viewTools .lights button {min-height:34px;padding:5px 7px;font-size:13px}
+  .viewTools .tabs svg,.viewTools .lights svg {display:none}
+  .history {top:6px;left:8px;padding:2px}
+  .history button {width:38px;height:36px;font-size:0;gap:0;padding:6px}
+  .touchHint {display:block;position:absolute;right:10px;top:17px;font-size:11px;color:#536858;pointer-events:none}
+  .controls {bottom:7px;gap:3px;max-width:100%}
+  .controlSet {padding:2px;gap:0}
+  .controls .controlSet button {width:clamp(34px,10.7vw,44px);height:39px;gap:0;font-size:0;padding:6px}
+  .controlSet span {display:none}
+  .editor:not([data-panel=""]) .controls,.editor:not([data-panel=""]) .touchHint {display:none}
+  .editor .grip:not(.lift,.height) {border-radius:5px}
+  .editor .grip.lift,.editor .grip.height {height:32px;line-height:28px}
+  .mobileTools {display:flex;position:absolute;top:6px;right:7px;z-index:2;gap:2px;
+    padding:3px;border-radius:13px;background:#fffffff7;box-shadow:0 2px 10px #20332815}
+  .mobileTools button {min-height:38px;min-width:44px;padding:5px clamp(5px,1.8vw,12px);
+    background:transparent;border:0;font-size:13px;white-space:nowrap}
+  .mobileTools button[aria-pressed=true] {background:var(--green);color:white}
+  .mobileTools span {position:absolute;top:calc(100% + 4px);right:0;pointer-events:none;
+    background:#fffffff0;color:#355742;border-radius:8px;padding:3px 8px;white-space:nowrap;font-size:11px}
+  .editor .grip:not(.lift,.height) {width:23px;height:23px}
+  .windowReadout {white-space:normal;max-width:90%;font-size:11px}
+  .toast {bottom:calc(72px + env(safe-area-inset-bottom));width:max-content;max-width:94%}
+  .editor button,.editor canvas {user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .editor button {touch-action:manipulation}
+}
+@media (max-width:359px) {
+  .setupAreas {grid-template-columns:1fr}
+  .mobileDock button {font-size:12px}
+  .touchHint {font-size:10px}
+}
+@media (orientation:landscape) and (max-height:540px) and (max-width:1000px), (orientation:landscape) and (max-height:540px) and (pointer:coarse) {
+  .editor:not(.walking):not([data-panel=""]) {grid-template-columns:1fr min(42vw,335px)}
+  .editor:not(.walking):not([data-panel=""]) aside {grid-column:2;grid-row:1/4;height:auto;border-left:1px solid var(--line)}
+  .editing .editor:not(.walking):not([data-panel=""]) {grid-template-columns:minmax(0,1fr) min(42vw,335px)}
+  .mobileDock {padding:4px 8px;grid-column:1}
+  .mobileDock button {min-height:38px}
+  .touchHint {display:none}
+  .editor .controls {bottom:3px}
+  .controls .controlSet button {height:32px;width:36px}
+  .editor .history {top:0}
+  .editing .top:has(.export) {height:42px}
+  .editing .editor,.editing .editor:not(.walking) {height:calc(100dvh - 43px)}
+}
+
+@media (max-width:840px), (max-height:540px) and (max-width:1000px), (pointer:coarse) and (hover:none) {
+  .walking .walkActions {left:6px;top:8px;gap:5px}
+  .walking .walkActions button {padding:0 8px;font-size:12px;gap:3px}
+  .walking .leave {font-size:12px;gap:2px;padding:0 8px;min-height:42px}
+  .walking button.leave kbd,.walking .walkLabel,.walking .walkLook,.walking .lockPointer {display:none}
+  .walking .eyePanel {right:6px;top:8px;padding:4px;gap:4px}
+  .eyePanel .field.numeric {flex-direction:row;align-items:center;font-size:12px;gap:3px}
+  .eyePanel .numeric span {width:118px}
+  .eyePanel .numeric small {margin:0 2px}
+  .eyePanel .postures button {font-size:12px;padding:0 6px;height:32px}
+  .walking .walkPanel {bottom:12px;left:10px;transform:none;background:none;padding:0;border:0;box-shadow:none;pointer-events:none}
+  .walkPad button {pointer-events:auto;touch-action:none;font-size:0;gap:0;height:46px;box-shadow:0 2px 8px #20332845}
+  .walkPad button svg {width:22px;height:22px}
+  .touchLook {display:block;pointer-events:none;position:absolute;bottom:14px;right:10px;
+    border-radius:12px;padding:7px 11px;font-size:12px;line-height:1.6;background:#162b23b8;color:white}
+}
+@media(max-width:540px) {
+  .walking .eyePanel {top:57px}
+}

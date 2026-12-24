@@ -1,0 +1,45 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {generateSite} from '../tools/site.mjs'
+import {stories} from '../src/planner/stories.ts'
+
+const config={production:true,origin:'https://example.org',operator:'A&B',email:'mail@example.org'}
+test('preview and release settings stay separate',()=>{
+  const preview=generateSite()
+  assert.match(preview.homeHead,/noindex/)
+  assert.equal(preview.files.has('/sitemap.xml'),false)
+  assert.throws(()=>generateSite({production:true}))
+  assert.throws(()=>generateSite({...config,origin:'http://example.org'}))
+  assert.throws(()=>generateSite({...config,email:'bad'}))
+})
+test('public HTML includes matching metadata, canonical links, sitemap and contact',()=>{
+  const {homeHead,files}=generateSite(config)
+  const sitemap=files.get('/sitemap.xml')
+  assert.match(files.get('/robots.txt'),/Sitemap: https:\/\/example.org\/sitemap.xml/)
+  assert.match(files.get('/contact/'),/mailto:mail@example.org/)
+  assert.match(files.get('/contact/'),/A&amp;B/)
+  assert.match(files.get('/404.html'),/noindex/)
+  assert.ok(!sitemap.includes('404'))
+  const titles=new Set()
+  for(const [path,html] of [['/',homeHead],...files]){
+    if(!path.endsWith('/'))continue
+    const url=config.origin+path
+    assert.ok(sitemap.includes('<loc>'+url+'</loc>'))
+    assert.ok(html.includes('rel="canonical" href="'+url+'"'))
+    assert.ok(!html.includes('noindex'))
+    assert.ok(html.includes('property="og:image" content="https://example.org/'))
+    const schema=JSON.parse(html.match(/application\/ld\+json">([^<]+)/)[1])
+    assert.equal(schema['@graph'][0].url,url)
+    titles.add(html.match(/<title>([^<]+)/)[1])
+  }
+  assert.equal(titles.size,9)
+})
+test('article text, images and template links work without JS',()=>{
+  const {files}=generateSite()
+  for(const s of stories){
+    const html=files.get('/tips/'+s.slug+'/')
+    assert.ok(html.includes(s.sections[0][1]))
+    assert.ok(html.includes('/?example='+s.sample))
+    assert.ok(files.get('/assets/'+s.slug+'.png').length>1000)
+  }
+})
