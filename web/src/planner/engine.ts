@@ -172,7 +172,7 @@ export function mount(canvas:HTMLCanvasElement,bridge:PlannerBridge,makeStage=cr
         if(!blob) return post('OperationRejected','画像を作成できませんでした。')
         const url=URL.createObjectURL(blob)
         const link=document.createElement('a')
-        link.download='heyaneri-'+view+'.png'
+        link.download='madolune-'+view+'.png'
         link.href=url
         link.click()
         setTimeout(()=>URL.revokeObjectURL(url),30000)

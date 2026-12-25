@@ -16,11 +16,11 @@ import './mobile.css'
 import { useRooms } from './RoomBook.tsx'
 import './book.css'
 
-import {brand,description,links} from './site.ts'
+import {brand,reading,description,links} from './site.ts'
 
 function Guide() {
   return <div className="guide" id="guide">
-    <section className="aboutSite"><h2>家具を置いて、歩いてみよう。</h2><p>{description}</p><a href="/tips/">4.5畳・6畳・10畳の家具配置の実例を見る →</a></section><h2>{brand}の使い方</h2>
+    <section className="aboutSite"><h2>家具を置いて、歩いてみよう。</h2><p>{description}</p><a href="/tips/">4.5畳・6畳・10畳の家具配置の実例を見る →</a></section><h2>{brand}（{reading}）の使い方</h2>
     <div className="steps">
       <section><Icon name="plan"/><h3>01　部屋をつくる</h3>
         <p>部屋の形を選び、床面積か畳数を入力します。辺の長さはスマホでは「間取り」→「辺の長さを編集」、PCでは床の各辺の数値から調整できます。</p></section>
@@ -45,7 +45,7 @@ function Guide() {
       <details><summary>作成したレイアウトは保存されますか？</summary>
         <p>同じブラウザの「マイルーム」に自動保存します。別の端末やURLでは引き継がれません。残したい視点は「画像出力」でPNGとしてダウンロードしてください。室内でマウスを固定しているときはPキーでも出力できます。</p></details>
     </div>
-    <footer><span className="brand"><img src="/icon.svg" width="30" height="30" alt=""/>{brand}</span>{links.map(([url,label])=><a key={url} href={url}>{label}</a>)}</footer>
+    <footer><span className="brand"><img src="/logo.svg" width="180" height="44" alt={brand}/></span>{links.map(([url,label])=><a key={url} href={url}>{label}</a>)}</footer>
   </div>
 }
 
@@ -170,7 +170,7 @@ function App() {
     <div inert={!!draft} className={editing?'editing':''}>
       {editing && !walk && !measuring && !draft && <EditMenu canvas={canvas} state={state} send={send}/>}
       <header><div className="top">
-        <div className="identity"><span className="brand"><img src="/icon.svg" width="30" height="30" alt=""/>{brand}</span><span>3D家具配置シミュレーター</span></div>
+        <div className="identity"><span className="brand"><img src="/logo.svg" width="180" height="44" alt={brand}/></span><span>3D家具配置シミュレーター</span></div>
         {editing && !walk && <div className="projectActions">
           <button aria-pressed={!!measuring} onClick={()=>send({type:'Measure',payload:measuring?'':'floor'})}>
             計測</button>

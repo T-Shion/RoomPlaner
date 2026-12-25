@@ -1,20 +1,20 @@
-# ヘヤネリ 公開手順
+# madolune 公開手順
 
 ## 掲載用の文面と画像
 
 **家具を置いて、歩いてみよう。**
 
-ヘヤネリは、無料・登録不要の3D家具配置シミュレーターです。ベッドと机を置いたら、椅子を引ける？ ソファの横を通れる？ 手持ちの家具の寸法を入力し、2Dで通路を測って、3Dで部屋の中を歩けます。引っ越しや模様替えの前に、いくつかの配置を比べてみてください。
+madolune（マドルーン）は、無料・登録不要の3D家具配置シミュレーターです。ベッドと机を置いたら、椅子を引ける？ ソファの横を通れる？ 手持ちの家具の寸法を入力し、2Dで通路を測って、3Dで部屋の中を歩けます。引っ越しや模様替えの前に、いくつかの配置を比べてみてください。
 
 **SNS告知案**
 
-6畳にベッドとデスクを置いたら、通り道はどのくらい残る？ 「ヘヤネリ」で、家具を実寸で並べて部屋の中を歩いてみよう。無料・登録不要。まずは6畳の作例から。
+6畳にベッドとデスクを置いたら、通り道はどのくらい残る？ 「madolune」で、家具を実寸で並べて部屋の中を歩いてみよう。無料・登録不要。まずは6畳の作例から。
 
-告知末尾には正式URLの /tips/six-tatami/ を追加。SNS用のイメージ図は [share.png](../web/public/share.png)、アイコンは [icon.svg](../web/public/icon.svg)。操作例には [6畳](../web/src/planner/rooms/0.png)・[4.5畳](../web/src/planner/rooms/4.png)・[10畳](../web/src/planner/rooms/2.png) の実際のテンプレート画像を使う。
+告知末尾には正式URLの /tips/six-tatami/ を追加。SNS用のイメージ図は [share.png](../web/public/share.png)、ロゴは [logo.svg](../web/public/logo.svg)、アイコンは [icon.svg](../web/public/icon.svg)。操作例には [6畳](../web/src/planner/rooms/0.png)・[4.5畳](../web/src/planner/rooms/4.png)・[10畳](../web/src/planner/rooms/2.png) の実際のテンプレート画像を使う。
 
 ## 公開前の確認
 
-- [ ] ヘヤネリ、Heyaneri の名称・類似商標を [J-PlatPat](https://www.j-platpat.inpit.go.jp/) で確認。候補 heyaneri.jp / heyaneri.com は取得可否・更新料とも未確認。
+- [ ] madolune、マドルーン の名称・類似商標を [J-PlatPat](https://www.j-platpat.inpit.go.jp/) で確認。候補 madolune.jp / madolune.com は取得可否・更新料とも未確認。
 - [ ] 正式なHTTPSのホスト名を1つ決める。www の有無を統一する。別ホストの保存は引き継がれない。
 - [ ] 公開用メールの送受信を確認。運営者名、規約の画像共有範囲、問い合わせメールの削除方針、配信事業者のログと解析設定を実態に合わせて確認する。文面は web/tools/site.mjs で編集。
 - [ ] README と DEVELOPMENT_PLAN の受入手順でPCとスマホ実機を確認。自動保存・復元、PNG、30/42/54点での動作、縦横表示とタッチ操作を記録。

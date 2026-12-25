@@ -430,17 +430,16 @@ button.leave:hover:enabled { background:#34654a;border-color:white }
 .multiBar button {font-size:12px;min-height:38px;padding:5px 8px;border:none}
 .multiBar button[aria-pressed=true] {background:var(--green);color:white}
 @media(max-height:540px){.multiBar{bottom:44px}}
-.top .identity .brand,footer .brand {display:flex;align-items:center;gap:7px;white-space:nowrap;font:800 24px/1 Meiryo,sans-serif;letter-spacing:.01em}
+.brand img {display:block;width:180px;height:auto}
 .aboutSite {max-width:670px;margin:0 auto 52px}
 .aboutSite a {justify-content:center;margin-top:15px;text-decoration:underline}
 .guide footer {flex-wrap:wrap;gap:18px}
 .guide footer a {font-size:13px}
 @media(max-width:840px){
- .top .identity .brand {font-size:18px;gap:4px}
- .top .brand img {width:22px;height:22px}
+ .top .brand img {width:clamp(98px,30vw,142px)}
  .guide footer .brand {width:100%}
 }
 @media(max-width:380px){
- .top .identity .brand {font-size:16px}
- .top .brand img {display:none}
+ .top .brand img {width:92px}
+ .editing .top .brand img {width:78px}
 }

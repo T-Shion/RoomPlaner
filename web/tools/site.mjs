@@ -1,11 +1,11 @@
 import {readFileSync} from 'node:fs'
-import {brand,description,links} from '../src/planner/site.ts'
+import {brand,reading,description,links} from '../src/planner/site.ts'
 import {stories} from '../src/planner/stories.ts'
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8')
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const footer='<footer>'+links.map(([path,label])=>`<a href="${path}">${label}</a>`).join('')+'</footer>'
-const header=`<header><a class="brand" href="/"><img src="/icon.svg" alt="" style="width:28px">${brand}</a><a href="/">シミュレーターへ →</a></header>`
+const header=`<header><a class="brand" href="/"><img src="/logo.svg" width="180" height="44" alt="${brand}"></a><a href="/">シミュレーターへ →</a></header>`
 const home='無料の3D家具配置シミュレーター｜部屋のレイアウトを実寸で試す'
 const urlFor=s=>'/tips/'+s.slug+'/'
 const picture=s=>'/assets/'+s.slug+'.png'
@@ -23,15 +23,15 @@ export function generateSite({origin='',email='',operator='',production=false}={
   if(email && !/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[a-zA-Z]{2,}$/.test(email))throw Error('CONTACT_EMAIL が不正です')
   const files=new Map(), urls=[]
   const css=read('src/planner/tips.css')
-  const owner=escape(operator||'ヘヤネリ運営（公開前の仮表記）')
+  const owner=escape(operator||brand+'運営（公開前の仮表記）')
   function head(path,title,summary,story){
     const indexable=production && path!='/404.html'
-    const full=title+' ｜ '+brand
+    const full=path==='/'?brand+'（'+reading+'）｜'+title:title+' ｜ '+brand
     const url=origin+path
     const image=origin+(story?picture(story):'/share.png')
     const schema=path==='/'?[
-      {'@type':'WebSite',name:brand,url},
-      {'@type':'WebApplication',name:brand,url,description,applicationCategory:'DesignApplication',operatingSystem:'Web',isAccessibleForFree:true}
+      {'@type':'WebSite',name:brand,alternateName:reading,url},
+      {'@type':'WebApplication',name:brand,alternateName:reading,url,description,applicationCategory:'DesignApplication',operatingSystem:'Web',isAccessibleForFree:true}
     ]:[{'@type':story?'Article':'WebPage',name:title,headline:title,url,description:summary,image}]
     if(indexable)urls.push(url)
     return `<title>${escape(full)}</title>
@@ -44,7 +44,7 @@ export function generateSite({origin='',email='',operator='',production=false}={
 <meta property="og:title" content="${escape(full)}">
 <meta property="og:description" content="${escape(summary)}">
 <meta property="og:image" content="${image}">
-<meta property="og:image:alt" content="${story?story.room+'の家具配置':'家具を置いて、歩いてみよう。ワンルームのイメージ図'}">
+<meta property="og:image:alt" content="${story?story.room+'の家具配置':'madolune｜3D家具配置シミュレーター'}">
 <meta name="twitter:card" content="${story?'summary':'summary_large_image'}">
 ${indexable?`<link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}">
@@ -64,7 +64,7 @@ ${head(path,title,summary,story)}<style>${css}</style></head>
   }
   const intro='4.5畳の寝室、6畳の書斎、10畳のリビング。家具の置き方を見比べて、気になる作例をシミュレーターで動かしてみましょう。'
   page('/tips/','部屋づくりのコツ｜広さ別の家具配置例',intro,
-    `<div class="lead"><small>ヘヤネリの実例集</small><h1>部屋づくりのコツ</h1><p>${intro}</p></div>`+cards())
+    `<div class="lead"><small>${brand}の実例集</small><h1>部屋づくりのコツ</h1><p>${intro}</p></div>`+cards())
   for(const s of stories){
     files.set(picture(s),readFileSync(new URL('../src/planner/rooms/'+s.sample+'.png',import.meta.url)))
     page(urlFor(s),s.title,s.intro,`<article>
@@ -78,12 +78,12 @@ ${head(path,title,summary,story)}<style>${css}</style></head>
   function info(path,title,summary,content){
     page(path,title,summary,`<article><h1>${title}</h1><p>${summary}</p>${content}</article>`)
   }
-  info('/terms/','利用規約','ヘヤネリは、引っ越しや模様替えの前に一部屋の配置を試せる無料のサービスです。',`
+  info('/terms/','利用規約',brand+'は、引っ越しや模様替えの前に一部屋の配置を試せる無料のサービスです。',`
     <h2>ご利用の範囲</h2><p>運営者は${owner}です。ご自身のレイアウトを作り、出力した画像を家族や引っ越し先の担当者と共有できます。第三者の権利を侵害する行為や、サービスの運営を妨げる行為はお控えください。</p>
     <h2>家具を購入する前に</h2><p>1畳は1.62 m²で換算します。家具同士は重ねて置け、室内体験では家具を通過できます。日当たりや色、窓の外の景色はイメージです。搬入経路や扉の開閉に必要な余白も含め、現地と商品の実寸を確認してください。</p>
     <h2>保存とサービスの変更</h2><p>部屋は端末内のブラウザに保存されます。運営者は消失したデータを復元できません。機能の変更や保守による中断があります。大切な配置は寸法を控え、画像も保存してください。</p>
     <a href="/contact/">お問い合わせ →</a>`)
-  info('/privacy/','プライバシーポリシー','ヘヤネリで作成した部屋は、お使いのブラウザの中に保存されます。',`
+  info('/privacy/','プライバシーポリシー',brand+'で作成した部屋は、お使いのブラウザの中に保存されます。',`
     <h2>間取りと保存データ</h2><p>部屋名、間取り、家具の配置、照明、目線などを再開のためにローカルストレージに保存します。アプリからこれらの設計データをサーバーに送信しません。画像出力も端末内で行います。</p>
     <h2>削除と引き継ぎ</h2><p>マイルームで編集中以外の案を削除できます。このサイトのデータをブラウザの設定で消去すると、保存した案もすべて消えます。端末やブラウザ、ドメインが変わると自動で引き継がれません。</p>
     <h2>アクセスとお問い合わせ</h2><p>サイトの配信と障害対応のため、配信事業者がIPアドレス、閲覧先、アクセス日時などを処理することがあります。独自の広告・アクセス解析タグは設置していません。</p>
@@ -107,7 +107,7 @@ export function publication(){
   const site=()=>generateSite({production:process.env.SITE_RELEASE==='1',origin:process.env.SITE_URL,
     operator:process.env.SITE_OPERATOR,email:process.env.CONTACT_EMAIL})
   return {
-    name:'heyaneri-pages',
+    name:'madolune-pages',
     transformIndexHtml(html){
       const {homeHead,fallback}=site()
       return html.replace('<!--site-head-->',homeHead).replace('<!--site-body-->',fallback)

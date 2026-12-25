@@ -23,7 +23,7 @@ export function createPocServer(root = fileURLToPath(new URL('../dist/', import.
     files.set('/' + path, { type, raw, br })
   }
   load('index.html')
-  for(const path of ['icon.svg','share.png','404.html','robots.txt','sitemap.xml']){
+  for(const path of ['icon.svg','logo.svg','share.png','404.html','robots.txt','sitemap.xml']){
     if(existsSync(join(root,path)))load(path)
   }
   for(const section of ['tips','privacy','licenses','terms','contact']){

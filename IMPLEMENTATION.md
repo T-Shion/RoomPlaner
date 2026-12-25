@@ -1,4 +1,4 @@
-# roomly. 本実装と検証記録
+# madolune 本実装と検証記録
 
 2026年12月14日。ユーザー承認を受け、Three.js + React で工程1から順に実装した。工程7のうち、対象の Chrome・Edge と別PCでの確認は未完了。公開、外部契約、課金は行っていない。[設計・受入項目](docs/DEVELOPMENT_PLAN.md) と [PoC時点の結果](POC.md) を参照。
 
@@ -453,3 +453,9 @@ Roomly-Planner.zip は3,324,127バイト、1,049件。dist と dist-check の1,0
 - 変更ファイルは .gitignore、README.md、docs/UI_DESIGN.md、docs/RELEASE.md、本記録、web の index.html、vite.config.ts、wrangler.jsonc、public/icon.svg・share.png、src/planner の app.tsx・engine.ts・main.ts・style.css・tips.css・site.ts・stories.ts（旧 Tips.tsx を静的生成に移行）、tools の site.mjs・serve.mjs・check-site.mjs、test/site.test.mjs。
 - Node 24.21.0。通常ビルド成功、npm.cmd --prefix web test は136件成功。テスト専用 example.org、仮の運営者・メールで別出力 dist-release-check に本番設定ビルド成功。check-site.mjs で9ページ、19リンク先、存在しないURL等3件の404を確認。試験出力は配信しない。
 - 最初の4188接続はタイムアウト。通常起動4174で内蔵ブラウザから一覧→6畳記事→テンプレート先頭の「記事の作例」を確認。スマホ実機、Chrome・Edge総合受入、商標とドメイン、規約の最終確認、メール受信、本番配信・SNS展開・検索登録は未確認。外部公開なし。旧ZIPは更新していない。
+
+## madolune（マドルーン）への改称
+- アーチ窓と三日月の横組みSVGロゴ、タブ用の簡略版SVG、リビングを描いたSNS用のイメージ画像を制作。記事ごとの共有画像は引き続き作例を使用。同一オリジンの既存データを維持するため保存キーは変更しない。
+- 変更ファイルは本記録、README.md、docs/RELEASE.md、docs/UI_DESIGN.md、web の package.json・package-lock.json・wrangler.jsonc・verify/index.html・public/{logo.svg,icon.svg,share.png}・src/planner/{app.tsx,site.ts,engine.ts,style.css,tips.css}・tools/{site.mjs,serve.mjs}・test/site.test.mjs。
+- 自動テスト136件成功。通常ビルドと仮の公開情報による本番設定の試験ビルド成功。9ページ、20リンク先、404応答3件を確認。通常ビルドのHTMLで旧名0件。内蔵ブラウザでPC幅の初期画面、320px幅の初期画面と記事一覧のヘッダーを目視確認。
+- スマホ実機、各ブラウザのタブ表示、外部SNSでのカード表示は未確認。サイト配信、ドメイン取得は未実施。
