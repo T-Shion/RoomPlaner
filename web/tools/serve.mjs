@@ -26,7 +26,7 @@ export function createPocServer(root = fileURLToPath(new URL('../dist/', import.
   for(const path of ['icon.svg','logo.svg','share.png','404.html','robots.txt','sitemap.xml']){
     if(existsSync(join(root,path)))load(path)
   }
-  for(const section of ['tips','privacy','licenses','terms','contact']){
+  for(const section of ['tips','privacy','licenses','terms']){
     if(!existsSync(join(root,section)))continue
     for(const name of readdirSync(join(root,section),{recursive:true})){
       if(name==='index.html'||name.endsWith('/index.html')||name.endsWith('\\index.html'))

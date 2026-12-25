@@ -459,3 +459,7 @@ Roomly-Planner.zip は3,324,127バイト、1,049件。dist と dist-check の1,0
 - 変更ファイルは本記録、README.md、docs/RELEASE.md、docs/UI_DESIGN.md、web の package.json・package-lock.json・wrangler.jsonc・verify/index.html・public/{logo.svg,icon.svg,share.png}・src/planner/{app.tsx,site.ts,engine.ts,style.css,tips.css}・tools/{site.mjs,serve.mjs}・test/site.test.mjs。
 - 自動テスト136件成功。通常ビルドと仮の公開情報による本番設定の試験ビルド成功。9ページ、20リンク先、404応答3件を確認。通常ビルドのHTMLで旧名0件。内蔵ブラウザでPC幅の初期画面、320px幅の初期画面と記事一覧のヘッダーを目視確認。
 - スマホ実機、各ブラウザのタブ表示、外部SNSでのカード表示は未確認。サイト配信、ドメイン取得は未実施。
+
+## madolune.com 初回公開準備
+- web/wrangler.jsonc の名前を既存 Worker roomplaner に統一。web/src/planner/site.ts、web/tools/{site,serve,check-site}.mjs、web/test/site.test.mjs、docs/{RELEASE,UI_DESIGN}.md、本記録を更新。問い合わせページ、メール記載・環境変数を削除。メール転送は設定しない。
+- Cloudflareの本番変数と同じ値でビルドし、8ページ・19リンク先・4件の404（旧問い合わせページ含む）をローカル確認。自動テスト136件成功。実機確認は未実施。

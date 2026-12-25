@@ -3,21 +3,22 @@ import assert from 'node:assert/strict'
 import {generateSite} from '../tools/site.mjs'
 import {stories} from '../src/planner/stories.ts'
 
-const config={production:true,origin:'https://example.org',operator:'A&B',email:'mail@example.org'}
+const config={production:true,origin:'https://example.org',operator:'A&B'}
 test('preview and release settings stay separate',()=>{
   const preview=generateSite()
   assert.match(preview.homeHead,/noindex/)
   assert.equal(preview.files.has('/sitemap.xml'),false)
   assert.throws(()=>generateSite({production:true}))
   assert.throws(()=>generateSite({...config,origin:'http://example.org'}))
-  assert.throws(()=>generateSite({...config,email:'bad'}))
+  assert.throws(()=>generateSite({...config,operator:''}))
 })
-test('public HTML includes matching metadata, canonical links, sitemap and contact',()=>{
+test('public HTML includes matching metadata, canonical links, sitemap without contact',()=>{
   const {homeHead,files}=generateSite(config)
   const sitemap=files.get('/sitemap.xml')
   assert.match(files.get('/robots.txt'),/Sitemap: https:\/\/example.org\/sitemap.xml/)
-  assert.match(files.get('/contact/'),/mailto:mail@example.org/)
-  assert.match(files.get('/contact/'),/A&amp;B/)
+  assert.equal(files.has('/contact/'),false)
+  assert.match(files.get('/terms/'),/A&amp;B/)
+  for(const content of [homeHead,...files.values()])if(typeof content==='string')assert.doesNotMatch(content,/mailto:|お問い合わせ|メール|\/contact\//)
   assert.match(files.get('/404.html'),/noindex/)
   assert.ok(!sitemap.includes('404'))
   const titles=new Set()
@@ -37,7 +38,7 @@ test('public HTML includes matching metadata, canonical links, sitemap and conta
     assert.equal(schema['@graph'][0].url,url)
     titles.add(html.match(/<title>([^<]+)/)[1])
   }
-  assert.equal(titles.size,9)
+  assert.equal(titles.size,8)
 })
 test('article text, images and template links work without JS',()=>{
   const {files}=generateSite()

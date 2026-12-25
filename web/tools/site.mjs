@@ -17,10 +17,9 @@ function cards(current){
     <h2>${s.title}</h2><p>${s.intro}</p><b>記事を読む　→</b></div></a>`).join('')+'</div>'
 }
 
-export function generateSite({origin='',email='',operator='',production=false}={}){
-  if(production && (!origin || !email || !operator))throw Error('公開用の SITE_URL、CONTACT_EMAIL、SITE_OPERATOR を設定してください')
+export function generateSite({origin='',operator='',production=false}={}){
+  if(production && (!origin || !operator))throw Error('公開用の SITE_URL、SITE_OPERATOR を設定してください')
   if(origin && (!origin.startsWith('https://') || new URL(origin).origin!==origin || /\.(example|invalid|test)$/.test(origin)))throw Error('SITE_URL は末尾の / を除いた正式なHTTPSオリジンを指定してください')
-  if(email && !/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[a-zA-Z]{2,}$/.test(email))throw Error('CONTACT_EMAIL が不正です')
   const files=new Map(), urls=[]
   const css=read('src/planner/tips.css')
   const owner=escape(operator||brand+'運営（公開前の仮表記）')
@@ -82,15 +81,12 @@ ${head(path,title,summary,story)}<style>${css}</style></head>
     <h2>ご利用の範囲</h2><p>運営者は${owner}です。ご自身のレイアウトを作り、出力した画像を家族や引っ越し先の担当者と共有できます。第三者の権利を侵害する行為や、サービスの運営を妨げる行為はお控えください。</p>
     <h2>家具を購入する前に</h2><p>1畳は1.62 m²で換算します。家具同士は重ねて置け、室内体験では家具を通過できます。日当たりや色、窓の外の景色はイメージです。搬入経路や扉の開閉に必要な余白も含め、現地と商品の実寸を確認してください。</p>
     <h2>保存とサービスの変更</h2><p>部屋は端末内のブラウザに保存されます。運営者は消失したデータを復元できません。機能の変更や保守による中断があります。大切な配置は寸法を控え、画像も保存してください。</p>
-    <a href="/contact/">お問い合わせ →</a>`)
+`)
   info('/privacy/','プライバシーポリシー',brand+'で作成した部屋は、お使いのブラウザの中に保存されます。',`
     <h2>間取りと保存データ</h2><p>部屋名、間取り、家具の配置、照明、目線などを再開のためにローカルストレージに保存します。アプリからこれらの設計データをサーバーに送信しません。画像出力も端末内で行います。</p>
     <h2>削除と引き継ぎ</h2><p>マイルームで編集中以外の案を削除できます。このサイトのデータをブラウザの設定で消去すると、保存した案もすべて消えます。端末やブラウザ、ドメインが変わると自動で引き継がれません。</p>
-    <h2>アクセスとお問い合わせ</h2><p>サイトの配信と障害対応のため、配信事業者がIPアドレス、閲覧先、アクセス日時などを処理することがあります。独自の広告・アクセス解析タグは設置していません。</p>
-    <p>${owner}は、お問い合わせで受け取るメールアドレスと内容を返信や不具合の調査に利用し、対応に必要な期間を過ぎたら削除します。個人情報に関するご相談は<a href="/contact/">お問い合わせ窓口</a>で受け付けます。</p>`)
-  info('/contact/','お問い合わせ','使い方のご質問、不具合のご報告、ご意見をお寄せください。',`
-    <h2>不具合を報告するときは</h2><p>端末名、ブラウザ名、どの操作で何が起きたかをお知らせください。住所や氏名、個人が特定できる間取りや画像は送らないでください。</p>
-    <aside>運営者　${owner}<br>${email?`<a href="mailto:${email}">${email}</a>`:'公開準備中のため、現在はメールを受け付けていません。'}</aside><a href="/#faq">よくある質問 →</a>`)
+    <h2>アクセス情報</h2><p>サイトの配信と障害対応のため、配信事業者がIPアドレス、閲覧先、アクセス日時などを処理することがあります。独自の広告・アクセス解析タグは設置していません。</p>
+    <p>運営者　${owner}</p>`)
   info('/licenses/','ライセンス','利用しているライブラリの著作権表示とライセンスです。',
     ['react','react-dom','scheduler','three'].map(pkg=>`<h2>${pkg}</h2><pre>${escape(read('node_modules/'+pkg+'/LICENSE'))}</pre>`).join(''))
   info('/404.html','ページが見つかりません','URLをご確認いただくか、次のリンクからお進みください。',
@@ -105,7 +101,7 @@ ${urls.map(url=>`<url><loc>${url}</loc></url>`).join('\n')}
 
 export function publication(){
   const site=()=>generateSite({production:process.env.SITE_RELEASE==='1',origin:process.env.SITE_URL,
-    operator:process.env.SITE_OPERATOR,email:process.env.CONTACT_EMAIL})
+    operator:process.env.SITE_OPERATOR})
   return {
     name:'madolune-pages',
     transformIndexHtml(html){
@@ -119,7 +115,7 @@ export function publication(){
     configureServer(server){
       server.middlewares.use((req,res,next)=>{
         const path=req.url.split('?')[0]
-        if(!/^\/(tips|terms|privacy|licenses|contact|assets|404\.html|robots\.txt|sitemap\.xml)/.test(path))return next()
+        if(!/^\/(tips|terms|privacy|licenses|assets|404\.html|robots\.txt|sitemap\.xml)/.test(path))return next()
         const data=site().files.get(path)
         if(!data)return next()
         res.setHeader('Content-Type',Buffer.isBuffer(data)?'image/png':path.endsWith('.txt')?'text/plain':'text/html; charset=utf-8')
