@@ -87,8 +87,31 @@ ${head(path,title,summary,story)}<style>${css}</style></head>
     <h2>削除と引き継ぎ</h2><p>マイルームで編集中以外の案を削除できます。このサイトのデータをブラウザの設定で消去すると、保存した案もすべて消えます。端末やブラウザ、ドメインが変わると自動で引き継がれません。</p>
     <h2>アクセス情報</h2><p>サイトの配信と障害対応のため、配信事業者がIPアドレス、閲覧先、アクセス日時などを処理することがあります。独自の広告・アクセス解析タグは設置していません。</p>
     <p>運営者　${owner}</p>`)
-  info('/licenses/','ライセンス','利用しているライブラリの著作権表示とライセンスです。',
-    ['react','react-dom','scheduler','three'].map(pkg=>`<h2>${pkg}</h2><pre>${escape(read('node_modules/'+pkg+'/LICENSE'))}</pre>`).join(''))
+  function licenseSection(name,packages,site,usage){
+    // Keep distinct notices if the bundled packages diverge in a future release.
+    const notices=new Map()
+    for(const pkg of packages){
+      const text=read('node_modules/'+pkg+'/LICENSE')
+      if(!notices.has(text))notices.set(text,[])
+      notices.get(text).push(pkg)
+    }
+    const fullText=Array.from(notices,([text,names])=>
+      (notices.size>1?'<h3>'+names.join(' / ')+'</h3>':'')+
+      `<pre lang="en">${escape(text)}</pre>`).join('')
+    return `<section class="license">
+      <div class="licenseHeading"><h2>${name}</h2><span>MIT License</span></div>
+      <p>${usage}</p>
+      <a href="${site}">${name} 公式サイト <span aria-hidden="true">↗</span></a>
+      <details><summary><span class="licenseName">${name}の</span>ライセンス全文（英語）</summary>${fullText}</details>
+    </section>`
+  }
+  info('/licenses/','オープンソースライセンス',
+    brand+'で使用しているソフトウェアの著作権表示とライセンスを掲載しています。',
+    licenseSection('React',['react','react-dom','scheduler'],'https://react.dev/',
+      'React、React DOM、Scheduler は、家具の選択や寸法の入力に合わせて、メニューや設定画面を更新するために使用しています。')+
+    licenseSection('Three.js',['three'],'https://threejs.org/',
+      '部屋や家具を立体的に描き、室内を歩いたり、目線の高さを変えて見回したりするために使用しています。')+
+    '<p>madoluneの利用条件や画像の共有については、<a href="/terms/">利用規約</a>をご覧ください。</p>')
   info('/404.html','ページが見つかりません','URLをご確認いただくか、次のリンクからお進みください。',
     '<aside><a href="/">部屋をつくる →</a></aside><a href="/tips/">部屋づくりのコツ →</a>')
   files.set('/robots.txt','User-agent: *\nAllow: /\n'+(production?'Sitemap: '+origin+'/sitemap.xml\n':''))

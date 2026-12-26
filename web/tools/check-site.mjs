@@ -12,6 +12,7 @@ try{
   const pages=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]))
   assert.equal(pages.length,8)
   const checks=new Set(['/robots.txt'])
+  const licenseLinks=new Set(['https://react.dev/','https://threejs.org/'])
   for(const {href,pathname,origin} of pages){
     assert.equal(origin,process.env.SITE_URL)
     const response=await fetch(root+pathname)
@@ -21,11 +22,12 @@ try{
     assert.ok(!html.includes('noindex'))
     for(const m of html.matchAll(/(?:href|src|property="og:image" content)="([^"]+)"/g)){
       const url=new URL(m[1],href)
-      if(url.protocol==='mailto:')continue
+      if(pathname==='/licenses/' && m[0].startsWith('href=') && licenseLinks.delete(url.href))continue
       assert.equal(url.origin,origin)
       checks.add(url.pathname+url.search)
     }
   }
+  assert.equal(licenseLinks.size,0,'Missing official project links')
   for(const path of checks)assert.equal((await fetch(root+path,{method:'HEAD'})).status,200,path)
   for(const path of ['/contact/','/bad-url','/package.json','/src/planner/app.tsx']){
     const res=await fetch(root+path)

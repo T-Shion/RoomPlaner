@@ -463,3 +463,9 @@ Roomly-Planner.zip は3,324,127バイト、1,049件。dist と dist-check の1,0
 ## madolune.com 初回公開準備
 - web/wrangler.jsonc の名前を既存 Worker roomplaner に統一。web/src/planner/site.ts、web/tools/{site,serve,check-site}.mjs、web/test/site.test.mjs、docs/{RELEASE,UI_DESIGN}.md、本記録を更新。問い合わせページ、メール記載・環境変数を削除。メール転送は設定しない。
 - Cloudflareの本番変数と同じ値でビルドし、8ページ・19リンク先・4件の404（旧問い合わせページ含む）をローカル確認。自動テスト136件成功。実機確認は未実施。
+- 本番確認。GitHub main の 71a9820 から Cloudflare ビルド e3e0ad35 が自動実行され、https://madolune.com/ の部屋作成画面とテンプレート一覧を確認。Git接続の切断警告が出ていたが、このプッシュのクローン・ビルド・公開は成功。再認証なし。
+- www のプロキシ付き CNAME と 301 転送を設定。HTTPの両ホストおよびHTTPSのwwwから /tips/?example=2 のパス・クエリを維持して正式URLに転送。サイトマップの全8件で200、正規URL一致、noindex・問い合わせ記載なし。ロゴ・アイコン・OGP画像は200、/contact/ は404、robots.txt のサイトマップ指定あり。Google検索登録、外部SNSカード表示、スマホ実機は未検証。
+
+## オープンソースライセンス
+- web/tools/site.mjs、web/src/planner/tips.css、web/tools/check-site.mjs、web/test/site.test.mjs、本記録を更新。React・React DOM・Scheduler は同一の著作権表示と許諾文を共有し、Three.js は別に表示する。将来異なる原文が含まれた場合は個別に掲載する。公式リンクと日本語の用途説明を追加し、英語原文は標準の details で開閉。
+- 本番設定ビルド成功。公式リンクをライセンスページに限り検査するよう修正後、8ページ、内部リンク先19件、公式リンク2件のURL、404応答4件を確認。自動テスト137件成功。スマホ実機は未確認。

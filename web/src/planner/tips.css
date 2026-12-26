@@ -36,6 +36,19 @@ aside a{display:inline-block;background:#365e46;color:white;padding:10px 18px;bo
 header .brand img{display:block;width:clamp(120px,28vw,180px);height:auto;background:none;border-radius:0}
 footer{display:flex;justify-content:center;gap:12px 24px;flex-wrap:wrap;padding:30px 5%;border-top:1px solid #d9e1d5}
 article{overflow-wrap:anywhere}
-pre{white-space:pre-wrap;font-size:13px}
+.license{background:#fff;border:1px solid #dce3da;border-radius:18px;padding:clamp(18px,4vw,28px);padding-bottom:0;margin:22px 0}
+.licenseHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.licenseHeading h2{margin:0}
+.licenseHeading span{font-size:12px;letter-spacing:.04em;color:#345941;background:#e9f1e9;border-radius:20px;padding:2px 11px}
+.license a{display:inline-block;text-underline-offset:4px}
+.license details{margin-top:16px;border-top:1px solid #e3e8e2}
+.license summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:#305742;font-size:14px;font-weight:600;padding:14px 0;list-style:none}
+.license summary::-webkit-details-marker{display:none}
+.license summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 4px 0}
+.license details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.license summary:focus-visible{outline:2px solid #52785c;outline-offset:2px}
+.licenseName{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.license pre{white-space:pre-line;font:14px/1.7 "Segoe UI",Arial,sans-serif;color:#394e42;margin:0;padding-bottom:22px}
+@media(max-width:410px){article:has(.license) h1{font-size:clamp(19px,6vw,24px)}}
 img{height:auto}
 @media(max-width:380px){header .brand{font-size:17px}}

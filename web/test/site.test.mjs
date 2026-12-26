@@ -1,9 +1,23 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {generateSite} from '../tools/site.mjs'
 import {stories} from '../src/planner/stories.ts'
 
 const config={production:true,origin:'https://example.org',operator:'A&B'}
+test('licenses group identical React notices and preserve both original texts',()=>{
+  const html=generateSite(config).files.get('/licenses/')
+  const groups=[...html.matchAll(/<section class="license">([\s\S]*?)<\/section>/g)].map(m=>m[1])
+  assert.equal(groups.length,2)
+  assert.match(groups[0],/React、React DOM、Scheduler/)
+  assert.match(groups[1],/Three\.js/)
+  for(const [i,pkg] of ['react','three'].entries()){
+    const text=readFileSync(new URL('../node_modules/'+pkg+'/LICENSE',import.meta.url),'utf8')
+    assert.match(groups[i],/<details><summary>/)
+    assert.equal(groups[i].split('<pre lang="en">').length,2)
+    assert.ok(groups[i].includes(text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')))
+  }
+})
 test('preview and release settings stay separate',()=>{
   const preview=generateSite()
   assert.match(preview.homeHead,/noindex/)
